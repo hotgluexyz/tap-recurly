@@ -1,0 +1,45 @@
+send_anonymous_usage_stats: true
+project_id: "tap-recurly"
+default_environment: test
+requires_meltano: ">=4.0"
+environments:
+- name: test
+plugins:
+  extractors:
+  - name: "tap-recurly"
+    namespace: "tap_recurly"
+    pip_url: -e .
+    capabilities:
+    - state
+    - catalog
+    - discover
+    - about
+    - stream-maps
+    - structured-logging
+
+    settings:
+    - name: api_key
+      label: API Key
+      description: Recurly private API key (Integrations > API Credentials)
+      sensitive: true
+
+    - name: region
+      label: Region
+      description: "Data center of the Recurly site: us (v3.recurly.com) or eu (v3.eu.recurly.com)"
+
+    - name: start_date
+      kind: date_iso8601
+      label: Start Date
+      description: Earliest updated_at to sync on the first run
+
+    settings_group_validation:
+    - [api_key]
+
+    config:
+      region: us
+      start_date: 2020-01-01T00:00:00Z
+
+  loaders:
+  - name: target-jsonl
+    variant: andyh1203
+    pip_url: target-jsonl

@@ -1,0 +1,429 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Object type"
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plan code"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name"
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pricing_model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A fixed pricing model has the same price for each billing period.\nA ramp pricing model defines a set of Ramp Intervals, where a subscription changes price on\na specified cadence of billing periods. The price change could be an increase or decrease."
+    },
+    "currencies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Currency"
+          },
+          "setup_fee": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_segment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The price segment ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For requests, the code can also be used. Use prefix `code-`, e.g. `code-gold`."
+          },
+          "tax_inclusive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Tax Inclusive?"
+          }
+        }
+      }
+    },
+    "ramp_intervals": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "starting_billing_cycle": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Represents the billing cycle where a ramp interval starts."
+          },
+          "currencies": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "setup_fees": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Currency"
+          },
+          "unit_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "interval_unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interval_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Interval length"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "accounting_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plan accounting code"
+    },
+    "revenue_schedule_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "liability_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "revenue_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "performance_obligation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Performance Obligation ID"
+    },
+    "setup_fee_accounting_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Setup fee accounting code"
+    },
+    "setup_fee_revenue_schedule_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "setup_fee_liability_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "setup_fee_revenue_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "setup_fee_performance_obligation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Performance Obligation ID"
+    },
+    "trial_unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trial_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Trial length"
+    },
+    "trial_requires_billing_info": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Trial Requires BillingInfo"
+    },
+    "total_billing_cycles": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Total billing cycles"
+    },
+    "auto_renew": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Auto renew"
+    },
+    "custom_fields": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field name"
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field value"
+          },
+          "source_record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The type of record a custom field was automatically copied from."
+          },
+          "source_record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source record ID"
+          }
+        }
+      }
+    },
+    "avalara_transaction_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Transaction Type"
+    },
+    "avalara_service_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Service Type"
+    },
+    "tax_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tax code"
+    },
+    "harmonized_system_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Harmonized System Code"
+    },
+    "tax_exempt": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Tax exempt?"
+    },
+    "vertex_transaction_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vertex Transaction Type"
+    },
+    "hosted_pages": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "success_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Success redirect URL"
+        },
+        "cancel_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Cancel redirect URL (deprecated)"
+        },
+        "bypass_confirmation": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Bypass confirmation page?"
+        },
+        "display_quantity": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Display quantity?"
+        }
+      }
+    },
+    "allow_any_item_on_subscriptions": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Allow any item on subscriptions"
+    },
+    "dunning_campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Dunning Campaign ID"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created at"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last updated at"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Deleted at"
+    }
+  }
+}

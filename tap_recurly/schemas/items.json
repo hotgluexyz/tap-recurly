@@ -1,0 +1,218 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Object type"
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Item code"
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "external_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "External SKU"
+    },
+    "accounting_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Item accounting code"
+    },
+    "revenue_schedule_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "performance_obligation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Performance Obligation ID"
+    },
+    "liability_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "revenue_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "avalara_transaction_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Transaction Type"
+    },
+    "avalara_service_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Service Type"
+    },
+    "tax_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tax code"
+    },
+    "harmonized_system_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Harmonized System code"
+    },
+    "tax_exempt": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Tax exempt?"
+    },
+    "custom_fields": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field name"
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field value"
+          },
+          "source_record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The type of record a custom field was automatically copied from."
+          },
+          "source_record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source record ID"
+          }
+        }
+      }
+    },
+    "currencies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Currency"
+          },
+          "unit_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tax_inclusive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Tax Inclusive?"
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created at"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last updated at"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Deleted at"
+    }
+  }
+}

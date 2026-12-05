@@ -1,0 +1,369 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Object type"
+    },
+    "plan_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plan ID"
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Add-on code"
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name"
+    },
+    "add_on_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Add-on Type"
+    },
+    "usage_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Usage Type"
+    },
+    "usage_calculation_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The type of calculation to be employed for an add-on.  Cumulative billing will sum all usage records created in the current billing cycle.  Last-in-period billing will apply only the most recent usage record in the billing period.  If no value is specified, cumulative billing will be used."
+    },
+    "usage_percentage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Usage Percentage"
+    },
+    "measured_unit_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Measured Unit ID"
+    },
+    "liability_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "revenue_gl_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "General Ledger Account ID"
+    },
+    "performance_obligation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Performance Obligation ID"
+    },
+    "accounting_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Accounting code"
+    },
+    "revenue_schedule_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "avalara_transaction_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Transaction Type"
+    },
+    "avalara_service_type": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Avalara Service Type"
+    },
+    "tax_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tax code"
+    },
+    "harmonized_system_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Harmonized System code"
+    },
+    "display_quantity": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Display quantity?"
+    },
+    "default_quantity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Default quantity"
+    },
+    "optional": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Optional"
+    },
+    "currencies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Currency"
+          },
+          "unit_amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Unit price"
+          },
+          "unit_amount_decimal": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unit Amount Decimal"
+          },
+          "tax_inclusive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Tax Inclusive?"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Item ID"
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Item code"
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Description"
+        }
+      }
+    },
+    "tier_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tier type"
+    },
+    "usage_timeframe": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Usage Timeframe"
+    },
+    "tiers": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "ending_quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Ending quantity"
+          },
+          "usage_percentage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Usage Percentage"
+          },
+          "currencies": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "percentage_tiers": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Currency"
+          },
+          "tiers": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "external_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "External SKU"
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created at"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last updated at"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Deleted at"
+    }
+  }
+}

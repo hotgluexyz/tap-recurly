@@ -1,0 +1,784 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Object type"
+    },
+    "uuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recurly UUID"
+    },
+    "original_transaction_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Original Transaction ID"
+    },
+    "account": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The unique identifier of the account."
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The email address used for communicating with this customer."
+        },
+        "first_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_account_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bill_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dunning_campaign_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Dunning Campaign ID"
+        }
+      }
+    },
+    "initiator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Must be sent for one-time transactions in order to provide context on which entity is submitting the transaction to ensure proper fraud checks are observed, such as 3DS. If the customer is in session, send `customer`. If this is a merchant initiated one-time transaction, send `merchant`."
+    },
+    "invoice": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Invoice ID"
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Invoice number"
+        },
+        "business_entity_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Business Entity ID"
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "merchant_reason_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "This conditional parameter is useful for merchants in specific industries who need to submit one-time Merchant Initiated transactions in specific cases.\nNot all gateways support these methods, but will support a generic one-time Merchant Initiated transaction.\nOnly use this if the initiator value is \"merchant\". Otherwise, it will be ignored.\n  - Incremental: Send `incremental` with an additional purchase if the original authorization amount is not sufficient to cover the costs of your service or product. For example, if the customer adds goods or services or there are additional expenses.\n  - No Show: Send `no_show` if you charge customers a fee due to an agreed-upon cancellation policy in your industry.\n  - Resubmission: Send `resubmission` if you need to attempt collection on a declined transaction. You may also use the force collection behavior which has the same effect.\n  - Service Extension: Send `service_extension` if you are in a service industry and the customer has increased/extended their service in some way. For example: adding a day onto a car rental agreement.\n  - Split Shipment: Send `split_shipment` if you sell physical product and need to split up a shipment into multiple transactions when the customer is no longer in session.\n  - Top Up: Send `top_up` if you process one-time transactions based on a pre-arranged agreement with your customer where there is a pre-arranged account balance that needs maintaining. For example, if the customer has agreed to maintain an account balance of 30.00 and their current balance is 20.00, the MIT amount would be at least 10.00 to meet that 30.00 threshold."
+    },
+    "voided_by_invoice": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Invoice ID"
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Invoice number"
+        },
+        "business_entity_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Business Entity ID"
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "subscription_ids": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Subscription ID"
+      }
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Amount"
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "success": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Success?"
+    },
+    "backup_payment_method_used": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Backup Payment Method Used?"
+    },
+    "refunded": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Refunded?"
+    },
+    "billing_address": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Phone number"
+        },
+        "street1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Street 1"
+        },
+        "street2": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Street 2"
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "City"
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "State/Province"
+        },
+        "postal_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zip/Postal code"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Country"
+        },
+        "geo_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Code that represents a geographic entity (location or object). Only returned when Vertex or Avalara for Communications is enabled."
+        }
+      }
+    },
+    "collection_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payment_method": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "card_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_six": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Credit card number's first six digits.\n\nFor a tokenized wallet payment (`apple_pay`, `google_pay`, or\n`google_pay_device_pan`), this is the DPAN's (the wallet/device token's own\nnumber) first six digits, not the underlying card's (FPAN)."
+        },
+        "last_four": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Credit card number's last four digits. Will refer to bank account if payment\nmethod is ACH.\n\nFor a tokenized wallet payment (`apple_pay`, `google_pay`, or\n`google_pay_device_pan`), this is the DPAN's last four digits, not the\nunderlying card's (FPAN)."
+        },
+        "last_two": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The IBAN bank account's last two digits."
+        },
+        "exp_month": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Expiration month."
+        },
+        "exp_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Expiration year."
+        },
+        "gateway_token": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A token used in place of a credit card in order to perform transactions."
+        },
+        "cc_bin_country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The 2-letter ISO 3166-1 alpha-2 country code associated with the card's issuer, if known."
+        },
+        "funding_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gateway_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "An identifier for a specific payment gateway."
+        },
+        "gateway_attributes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "account_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Used by Adyen and Braintree gateways. For Adyen the Shopper Reference value used when the external token was created. For Braintree the PayPal PayerID is populated in the response."
+            }
+          }
+        },
+        "card_network_preference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "billing_agreement_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Billing Agreement identifier. Only present for Amazon or Paypal payment methods."
+        },
+        "name_on_account": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The name associated with the bank account."
+        },
+        "account_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "routing_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The bank account's routing number. Only present for ACH payment methods."
+        },
+        "routing_number_bank": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The bank name of this routing number."
+        },
+        "username": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Username of the associated payment method. Currently only associated with Venmo."
+        }
+      }
+    },
+    "payment_gateway_references": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Token"
+          },
+          "reference_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The type of reference token. The value can be omitted for gateways that only support one type of token."
+          }
+        }
+      }
+    },
+    "ip_address_v4": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IP address"
+    },
+    "ip_address_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Origin IP address country, 2-letter ISO 3166-1 alpha-2 code, if known by Recurly."
+    },
+    "status_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Status code"
+    },
+    "status_message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Status message"
+    },
+    "customer_message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer message"
+    },
+    "customer_message_locale": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Language code for the message"
+    },
+    "payment_gateway": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "gateway_message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Gateway message"
+    },
+    "gateway_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Gateway reference"
+    },
+    "gateway_approval_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transaction approval code from the payment gateway."
+    },
+    "gateway_response_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "For declined transactions (`success=false`), this field lists the gateway error code."
+    },
+    "gateway_response_time": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Gateway response time"
+    },
+    "gateway_response_values": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "cvv_check": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "avs_check": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Created at"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Updated at"
+    },
+    "voided_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Voided at"
+    },
+    "collected_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Collected at, or if not collected yet, the time the transaction was created."
+    },
+    "action_result": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "vat_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "VAT Number"
+    },
+    "fraud_info": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Kount score"
+        },
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Kount transaction reference ID"
+        },
+        "risk_rules_triggered": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The Kount rule number."
+              },
+              "message": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Description of why the rule was triggered"
+              }
+            }
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The type of next action required for the transaction."
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Next action value"
+        }
+      }
+    }
+  }
+}
