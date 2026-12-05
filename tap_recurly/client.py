@@ -1,0 +1,147 @@
+"""Recurly v3 API client and base stream."""
+
+from __future__ import annotations
+
+import random
+import time
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any, ClassVar
+from urllib.parse import parse_qs, urlparse
+
+import requests
+from hotglue_singer_sdk.authenticators import BasicAuthenticator
+from hotglue_singer_sdk.streams import RESTStream
+from typing_extensions import override
+
+SCHEMAS_DIR = Path(__file__).parent / "schemas"
+
+API_URLS = {
+    "us": "https://v3.recurly.com",
+    "eu": "https://v3.eu.recurly.com",
+}
+API_VERSION = "v2021-02-25"
+PAGE_SIZE = 200
+
+
+class RecurlyStream(RESTStream):
+    """Base stream for Recurly list endpoints.
+
+    List responses look like ``{"object": "list", "has_more": bool, "next": "/path?cursor=...",
+    "data": [...]}``. Incremental streams sort by ``updated_at`` ascending and filter with
+    ``begin_time``, the order Recurly recommends so updated records never move behind the cursor.
+    """
+
+    records_jsonpath = "$.data[*]"
+    primary_keys: ClassVar[list[str]] = ["id"]
+    replication_key = "updated_at"
+    is_sorted = True
+
+    @property
+    def schema_filepath(self) -> Path:
+        return SCHEMAS_DIR / f"{self.name}.json"
+
+    @override
+    @property
+    def url_base(self) -> str:
+        region = (self.config.get("region") or "us").lower()
+        if region not in API_URLS:
+            raise ValueError(
+                f"Unsupported Recurly region '{region}', expected one of {list(API_URLS)}"
+            )
+        return API_URLS[region]
+
+    @override
+    @property
+    def authenticator(self) -> BasicAuthenticator:
+        return BasicAuthenticator.create_for_stream(
+            self, username=self.config["api_key"], password=""
+        )
+
+    @override
+    @property
+    def http_headers(self) -> dict:
+        return {
+            "Accept": f"application/vnd.recurly.{API_VERSION}+json",
+            "User-Agent": "hotglue-tap-recurly",
+        }
+
+    @override
+    def get_next_page_token(
+        self, response: requests.Response, previous_token: Any | None
+    ) -> Any | None:
+        body = response.json()
+        if not body.get("has_more") or not body.get("next"):
+            return None
+        return parse_qs(urlparse(body["next"]).query)["cursor"][0]
+
+    @override
+    def get_url_params(self, context: dict | None, next_page_token: Any | None) -> dict[str, Any]:
+        params: dict[str, Any] = {"limit": PAGE_SIZE}
+        if self.replication_key:
+            params["sort"] = self.replication_key
+            params["order"] = "asc"
+            start = self.get_starting_timestamp(context)
+            if start:
+                params["begin_time"] = start.isoformat()
+        if next_page_token:
+            params["cursor"] = next_page_token
+        return params
+
+    # --- Rate limiting ---------------------------------------------------
+    # On 429, wait until Recurly's Retry-After / X-RateLimit-Reset (epoch seconds) before the
+    # SDK's bounded exponential retry fires.
+    @override
+    def validate_response(self, response: requests.Response) -> None:
+        if response.status_code == 429:
+            wait = self._rate_limit_wait(response.headers)
+            self.logger.warning("Recurly rate limit hit, waiting %.0fs before retrying", wait)
+            time.sleep(wait)
+        super().validate_response(response)
+
+    @staticmethod
+    def _rate_limit_wait(headers: Any) -> float:
+        try:
+            if headers.get("Retry-After"):
+                return min(float(headers["Retry-After"]), 300)
+            if headers.get("X-RateLimit-Reset"):
+                return min(max(float(headers["X-RateLimit-Reset"]) - time.time(), 1), 300)
+        except ValueError:
+            pass
+        return random.uniform(5, 15)
+
+    @override
+    def backoff_max_tries(self) -> int:
+        return 8
+
+    def paginate(self, path: str, params: dict | None = None) -> Iterable[dict]:
+        """Yield every record of a list endpoint, outside the stream's main request loop."""
+        params = {"limit": PAGE_SIZE, **(params or {})}
+        url = f"{self.url_base}{path}"
+
+        @self.request_decorator
+        def _get(query: dict) -> requests.Response:
+            response = self.requests_session.get(
+                url,
+                params=query,
+                headers={**self.http_headers, **self.authenticator.auth_headers},
+                timeout=self.timeout,
+            )
+            self.validate_response(response)
+            return response
+
+        while True:
+            body = _get(params).json()
+            yield from body.get("data", [])
+            if not body.get("has_more") or not body.get("next"):
+                return
+            params = {**params, "cursor": parse_qs(urlparse(body["next"]).query)["cursor"][0]}
+
+    @override
+    def response_error_message(self, response: requests.Response) -> str:
+        message = super().response_error_message(response)
+        try:
+            error = response.json().get("error", {})
+            return f"{message} ({error.get('type')}: {error.get('message')})"
+        except ValueError:
+            return message

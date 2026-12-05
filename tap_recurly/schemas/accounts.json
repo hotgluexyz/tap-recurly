@@ -1,0 +1,898 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Object type"
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hosted_login_token": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The unique token for automatically logging the account in to the hosted management pages. You may automatically log the user into their hosted management pages by directing the user to: `https://{subdomain}.recurly.com/account/{hosted_login_token}`."
+    },
+    "shipping_addresses": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shipping Address ID"
+          },
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Object type"
+          },
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Account ID"
+          },
+          "nickname": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vat_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "street1": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "street2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "State or province."
+          },
+          "postal_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Zip or postal code."
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Country, 2-letter ISO 3166-1 alpha-2 code."
+          },
+          "geo_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Code that represents a geographic entity (location or object). Only returned when Vertex or Avalara for Communications is enabled."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Created at"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Updated at"
+          }
+        }
+      }
+    },
+    "has_live_subscription": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has a subscription that is either active, canceled, future, or paused."
+    },
+    "has_active_subscription": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has an active subscription."
+    },
+    "has_future_subscription": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has a future subscription."
+    },
+    "has_canceled_subscription": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has a canceled subscription."
+    },
+    "has_paused_subscription": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has a paused subscription."
+    },
+    "has_past_due_invoice": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if the account has a past due invoice."
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the account was created."
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the account was last changed."
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "If present, when the account was last marked inactive."
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The unique identifier of the account. This cannot be changed once the account is created."
+    },
+    "username": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A secondary value for the account."
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The email address used for communicating with this customer. The customer will also use this email address to log into your hosted account management pages. This value does not need to be unique."
+    },
+    "override_business_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Override Business Entity ID"
+    },
+    "preferred_locale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preferred_time_zone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The [IANA time zone name](https://docs.recurly.com/docs/email-time-zones-and-time-stamps#supported-api-iana-time-zone-names) used to determine the time zone of emails sent on behalf of the merchant to the customer."
+    },
+    "cc_emails": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Additional email address that should receive account correspondence. These should be separated only by commas. These CC emails will receive all emails that the `email` field also receives."
+    },
+    "first_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vat_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The VAT number of the account (to avoid having the VAT applied). This is only used for manually collected invoices."
+    },
+    "tax_exempt": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "The tax status of the account. `true` exempts tax on the account, `false` applies tax on the account."
+    },
+    "exemption_certificate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The tax exemption certificate number for the account. If the merchant has an integration for the Vertex tax provider, this optional value will be sent in any tax calculation requests for the account."
+    },
+    "external_accounts": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "UUID of the external_account ."
+          },
+          "external_account_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Represents the account code for the external account."
+          },
+          "external_connection_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Represents the connection type. One of the connection types of your enabled App Connectors"
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Created at"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Last updated at"
+          }
+        }
+      }
+    },
+    "parent_account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The UUID of the parent account associated with this account."
+    },
+    "bill_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dunning_campaign_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Dunning Campaign ID"
+    },
+    "invoice_template_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice Template ID"
+    },
+    "address": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Phone number"
+        },
+        "street1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Street 1"
+        },
+        "street2": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Street 2"
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "City"
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "State/Province"
+        },
+        "postal_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Zip/Postal code"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Country"
+        },
+        "geo_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Code that represents a geographic entity (location or object). Only returned when Vertex or Avalara for Communications is enabled."
+        }
+      }
+    },
+    "billing_info": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Object type"
+        },
+        "account_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "phone": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Phone number"
+            },
+            "street1": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Street 1"
+            },
+            "street2": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Street 2"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "City"
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "State/Province"
+            },
+            "postal_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Zip/Postal code"
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Country"
+            },
+            "geo_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Code that represents a geographic entity (location or object). Only returned when Vertex or Avalara for Communications is enabled."
+            }
+          }
+        },
+        "vat_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Customer's VAT number (to avoid having the VAT applied). This is only used for automatically collected invoices."
+        },
+        "valid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "payment_method": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "object": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "card_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "first_six": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Credit card number's first six digits.\n\nFor a tokenized wallet payment (`apple_pay`, `google_pay`, or\n`google_pay_device_pan`), this is the DPAN's (the wallet/device token's own\nnumber) first six digits, not the underlying card's (FPAN)."
+            },
+            "last_four": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Credit card number's last four digits. Will refer to bank account if payment\nmethod is ACH.\n\nFor a tokenized wallet payment (`apple_pay`, `google_pay`, or\n`google_pay_device_pan`), this is the DPAN's last four digits, not the\nunderlying card's (FPAN)."
+            },
+            "last_two": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The IBAN bank account's last two digits."
+            },
+            "exp_month": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Expiration month."
+            },
+            "exp_year": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Expiration year."
+            },
+            "gateway_token": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A token used in place of a credit card in order to perform transactions."
+            },
+            "cc_bin_country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The 2-letter ISO 3166-1 alpha-2 country code associated with the card's issuer, if known."
+            },
+            "funding_source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gateway_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An identifier for a specific payment gateway."
+            },
+            "gateway_attributes": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "account_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Used by Adyen and Braintree gateways. For Adyen the Shopper Reference value used when the external token was created. For Braintree the PayPal PayerID is populated in the response."
+                }
+              }
+            },
+            "card_network_preference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "billing_agreement_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Billing Agreement identifier. Only present for Amazon or Paypal payment methods."
+            },
+            "name_on_account": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The name associated with the bank account."
+            },
+            "account_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "routing_number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The bank account's routing number. Only present for ACH payment methods."
+            },
+            "routing_number_bank": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The bank name of this routing number."
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Username of the associated payment method. Currently only associated with Venmo."
+            }
+          }
+        },
+        "fraud": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Kount score"
+            },
+            "decision": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "risk_rules_triggered": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        },
+        "primary_payment_method": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The `primary_payment_method` field is used to indicate the primary billing info on the account. The first billing info created on an account will always become primary. This payment method will be used"
+        },
+        "backup_payment_method": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The `backup_payment_method` field is used to indicate a billing info as a backup on the account that will be tried if the initial billing info used for an invoice is declined."
+        },
+        "payment_gateway_references": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "token": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Token"
+              },
+              "reference_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The type of reference token. The value can be omitted for gateways that only support one type of token."
+              }
+            }
+          }
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the billing information was created."
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the billing information was last changed."
+        },
+        "updated_by": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "ip": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Customer's IP address when updating their billing information."
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Country, 2-letter ISO 3166-1 alpha-2 code matching the origin IP address, if known by Recurly."
+            }
+          }
+        }
+      }
+    },
+    "custom_fields": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field name"
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Field value"
+          },
+          "source_record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The type of record a custom field was automatically copied from."
+          },
+          "source_record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source record ID"
+          }
+        }
+      }
+    },
+    "entity_use_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The Avalara AvaTax value that can be passed to identify the customer type for tax purposes. The range of values can be A - R (more info at Avalara). Value is case-sensitive."
+    },
+    "bill_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Bill Date"
+    }
+  }
+}
