@@ -46,12 +46,25 @@ A read-only key is enough for the tap. Do not commit real credentials; keep loca
 uv venv --python 3.10 --seed .venv
 uv pip install --python .venv/bin/python -e .
 
-mkdir -p .secrets && cd .secrets
+mkdir -p .secrets && cd .secrets   # put config.json here
 ../.venv/bin/tap-recurly --config config.json --discover > catalog.json
+
+# Select streams: set "selected": true on each stream's top-level metadata entry
+# (breadcrumb []), or use https://github.com/hotgluexyz/singer-discover interactively.
+jq '.streams |= map(.metadata |= map(if .breadcrumb == [] then .metadata.selected = true else . end))' \
+  catalog.json > catalog-selected.json
+
+# First run: no state, syncs everything updated since start_date.
+../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json > data.singer
+
+# Later runs: save the last STATE message and pass it back to sync only changes.
+jq -c 'select(.type == "STATE") | .value' data.singer | tail -1 > state.json
 ../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json --state state.json > data.singer
 ```
 
 ## Development
+
+Run from the repository root:
 
 ```bash
 uv pip install --python .venv/bin/python pytest

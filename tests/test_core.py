@@ -2,11 +2,15 @@
 
 import datetime
 import json
+import time
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 import requests
+from hotglue_singer_sdk.exceptions import FatalAPIError
 from hotglue_singer_sdk.testing import get_standard_tap_tests
 
+from tap_recurly.client import RecurlyStream
 from tap_recurly.tap import TapRecurly
 
 SAMPLE_CONFIG = {
@@ -55,3 +59,119 @@ def test_pagination_follows_recurly_cursor_and_region():
 
     last = _list_response({"has_more": False, "next": None, "data": []})
     assert stream.get_next_page_token(last, "abc123:1796450507.98") is None
+
+
+class _FakeSession(requests.Session):
+    """Serves queued JSON bodies for GET requests and records the query params sent."""
+
+    def __init__(self, bodies):
+        super().__init__()
+        self.bodies = list(bodies)
+        self.calls = []
+
+    def get(self, url, params=None, **kwargs):
+        self.calls.append((url, dict(params or {})))
+        return _list_response(self.bodies.pop(0))
+
+    def send(self, prepared, **kwargs):
+        parsed = urlparse(prepared.url)
+        return self.get(
+            f"{parsed.scheme}://{parsed.netloc}{parsed.path}",
+            {k: v[0] for k, v in parse_qs(parsed.query).items()},
+        )
+
+
+def _line(i):
+    return {"id": f"li{i}", "amount": 10.0}
+
+
+def test_invoice_backfill_reads_every_line_item_page():
+    stream = TapRecurly(config=SAMPLE_CONFIG).streams["invoices"]
+    stream._requests_session = _FakeSession(
+        [
+            {
+                "has_more": True,
+                "next": "/invoices/inv1/line_items?cursor=c2&limit=200",
+                "data": [_line(1), _line(2)],
+            },
+            {"has_more": False, "next": None, "data": [_line(3)]},
+        ]
+    )
+    row = stream.post_process({"id": "inv1", "has_more_line_items": True, "line_items": [_line(1)]})
+
+    assert [li["id"] for li in row["line_items"]] == ["li1", "li2", "li3"]
+    assert row["has_more_line_items"] is False
+    assert stream._requests_session.calls[1][1]["cursor"] == "c2"
+
+
+@pytest.mark.parametrize(
+    "bad_page",
+    [
+        {"has_more": True, "next": None, "data": [_line(2)]},  # more pages promised, no cursor
+        {"has_more": False, "next": None},  # no data array
+    ],
+)
+def test_invoice_backfill_fails_instead_of_truncating(bad_page):
+    stream = TapRecurly(config=SAMPLE_CONFIG).streams["invoices"]
+    stream._requests_session = _FakeSession(
+        [
+            {"has_more": True, "next": "/invoices/inv1/line_items?cursor=c2", "data": [_line(1)]},
+            bad_page,
+        ]
+    )
+    embedded = [_line(1)]
+    with pytest.raises(FatalAPIError):
+        stream.post_process({"id": "inv1", "has_more_line_items": True, "line_items": embedded})
+
+
+def test_add_ons_use_one_bookmark_for_every_plan():
+    bookmark = "2026-06-01T00:00:00+00:00"
+    state = {
+        "bookmarks": {
+            "add_ons": {"replication_key": "updated_at", "replication_key_value": bookmark}
+        }
+    }
+    config = {**SAMPLE_CONFIG, "start_date": "2026-01-01T00:00:00Z"}
+    stream = TapRecurly(config=config, state=state).streams["add_ons"]
+    plans = {"has_more": False, "next": None, "data": [{"id": "plan_a"}, {"id": "plan_b"}]}
+    session = _FakeSession(
+        [
+            plans,
+            {"has_more": False, "data": [{"id": "a1", "updated_at": "2026-09-01T00:00:00Z"}]},
+            {"has_more": False, "data": [{"id": "b1", "updated_at": "2026-07-01T00:00:00Z"}]},
+        ]
+    )
+    stream._requests_session = session
+
+    stream.sync()
+
+    add_on_calls = [c for c in session.calls if "/add_ons" in c[0]]
+    assert [c[0].rsplit("/", 2)[-2] for c in add_on_calls] == ["plan_a", "plan_b"]
+    assert all(params["begin_time"] == bookmark for _, params in add_on_calls)
+    # Out-of-order timestamps across plans still advance the bookmark to the newest one.
+    assert stream.stream_state["replication_key_value"] == "2026-09-01T00:00:00Z"
+
+
+@pytest.mark.parametrize(
+    ("headers", "low", "high"),
+    [
+        ({"Retry-After": "0"}, 0, 0),
+        ({"Retry-After": "-1", "X-RateLimit-Reset": "{now+120}"}, 110, 121),
+        ({"Retry-After": "soon", "X-RateLimit-Reset": "{now+120}"}, 110, 121),
+        ({"Retry-After": "nan"}, 5, 15),
+        ({"X-RateLimit-Reset": "{now+10000}"}, 300, 300),
+    ],
+)
+def test_rate_limit_wait(headers, low, high):
+    now = time.time()
+    resolved = {
+        k: v.replace("{now+120}", str(now + 120)).replace("{now+10000}", str(now + 10000))
+        for k, v in headers.items()
+    }
+    assert low <= RecurlyStream._rate_limit_wait(resolved) <= high
+
+
+def test_accounts_never_emit_hosted_login_token():
+    stream = TapRecurly(config=SAMPLE_CONFIG).streams["accounts"]
+    assert "hosted_login_token" not in stream.schema["properties"]
+    assert "id" in stream.schema["properties"]

@@ -17,13 +17,6 @@
         "null"
       ]
     },
-    "hosted_login_token": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "The unique token for automatically logging the account in to the hosted management pages. You may automatically log the user into their hosted management pages by directing the user to: `https://{subdomain}.recurly.com/account/{hosted_login_token}`."
-    },
     "shipping_addresses": {
       "type": [
         "array",

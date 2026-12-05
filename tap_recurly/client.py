@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import math
 import random
 import time
 from collections.abc import Iterable
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, ClassVar
 from urllib.parse import parse_qs, urlparse
 
 import requests
 from hotglue_singer_sdk.authenticators import BasicAuthenticator
+from hotglue_singer_sdk.exceptions import FatalAPIError
 from hotglue_singer_sdk.streams import RESTStream
 from typing_extensions import override
 
@@ -22,6 +25,7 @@ API_URLS = {
 }
 API_VERSION = "v2021-02-25"
 PAGE_SIZE = 200
+MAX_RATE_LIMIT_WAIT = 300
 
 
 class RecurlyStream(RESTStream):
@@ -70,10 +74,7 @@ class RecurlyStream(RESTStream):
     def get_next_page_token(
         self, response: requests.Response, previous_token: Any | None
     ) -> Any | None:
-        body = response.json()
-        if not body.get("has_more") or not body.get("next"):
-            return None
-        return parse_qs(urlparse(body["next"]).query)["cursor"][0]
+        return _next_cursor(response.json())
 
     @override
     def get_url_params(self, context: dict | None, next_page_token: Any | None) -> dict[str, Any]:
@@ -101,13 +102,25 @@ class RecurlyStream(RESTStream):
 
     @staticmethod
     def _rate_limit_wait(headers: Any) -> float:
+        """Seconds to wait: Retry-After (seconds or HTTP date), else X-RateLimit-Reset, else jitter."""
+        now = time.time()
+        retry_after = headers.get("Retry-After")
+        if retry_after:
+            try:
+                wait = float(retry_after)
+            except ValueError:
+                try:
+                    wait = parsedate_to_datetime(retry_after).timestamp() - now
+                except (TypeError, ValueError):
+                    wait = math.nan
+            if math.isfinite(wait) and wait >= 0:
+                return min(wait, MAX_RATE_LIMIT_WAIT)
         try:
-            if headers.get("Retry-After"):
-                return min(float(headers["Retry-After"]), 300)
-            if headers.get("X-RateLimit-Reset"):
-                return min(max(float(headers["X-RateLimit-Reset"]) - time.time(), 1), 300)
+            wait = float(headers.get("X-RateLimit-Reset") or "nan") - now
         except ValueError:
-            pass
+            wait = math.nan
+        if math.isfinite(wait):
+            return min(max(wait, 1), MAX_RATE_LIMIT_WAIT)
         return random.uniform(5, 15)
 
     @override
@@ -132,16 +145,37 @@ class RecurlyStream(RESTStream):
 
         while True:
             body = _get(params).json()
-            yield from body.get("data", [])
-            if not body.get("has_more") or not body.get("next"):
+            if not isinstance(body, dict) or not isinstance(body.get("data"), list):
+                raise FatalAPIError(f"Unexpected Recurly list response for {path}: no 'data' array")
+            yield from body["data"]
+            cursor = _next_cursor(body)
+            if cursor is None:
                 return
-            params = {**params, "cursor": parse_qs(urlparse(body["next"]).query)["cursor"][0]}
+            params = {**params, "cursor": cursor}
 
     @override
     def response_error_message(self, response: requests.Response) -> str:
         message = super().response_error_message(response)
         try:
-            error = response.json().get("error", {})
-            return f"{message} ({error.get('type')}: {error.get('message')})"
+            body = response.json()
         except ValueError:
             return message
+        error = body.get("error") if isinstance(body, dict) else None
+        if not isinstance(error, dict):
+            return message
+        return f"{message} ({error.get('type')}: {error.get('message')})"
+
+
+def _next_cursor(body: dict) -> str | None:
+    """Return the cursor of the next page, or None on the last page.
+
+    Raises instead of ending early when Recurly says there are more pages but gives no cursor.
+    """
+    if not body.get("has_more"):
+        return None
+    cursor = parse_qs(urlparse(body.get("next") or "").query).get("cursor", [None])[0]
+    if not cursor:
+        raise FatalAPIError(
+            f"Recurly returned has_more=true without a next cursor: {body.get('next')!r}"
+        )
+    return cursor

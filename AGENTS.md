@@ -141,11 +141,11 @@ def get_next_page_token(
     response: requests.Response,
     previous_token: Any | None,
 ) -> Any | None:
-    page = 1 if previous_token is None else int(previous_token) + 1
-    data = response.json()
-    if page > data.get("total_pages", 1):
+    current_page = 1 if previous_token is None else int(previous_token)
+    next_page = current_page + 1
+    if next_page > response.json().get("total_pages", 1):
         return None
-    return page
+    return next_page
 ```
 
 **Single-page / no pagination:**

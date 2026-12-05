@@ -13,9 +13,7 @@
             "args": [
                 "--config",
                 "config.json",
-                "--discover",
-                ">",
-                "catalog.json"
+                "--discover"
             ],
             "console": "integratedTerminal",
             "python": "${workspaceFolder}/.venv/bin/python3"
@@ -33,9 +31,7 @@
                 "--state",
                 "state.json",
                 "--catalog",
-                "selected-catalog.json",
-                ">",
-                "data.txt"
+                "catalog-selected.json"
             ],
             "console": "integratedTerminal",
             "python": "${workspaceFolder}/.venv/bin/python3"
