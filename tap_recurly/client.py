@@ -74,7 +74,7 @@ class RecurlyStream(RESTStream):
     def get_next_page_token(
         self, response: requests.Response, previous_token: Any | None
     ) -> Any | None:
-        return _next_cursor(response.json())
+        return _next_cursor(response.json(), previous_token, self.path)
 
     @override
     def get_url_params(self, context: dict | None, next_page_token: Any | None) -> dict[str, Any]:
@@ -145,10 +145,8 @@ class RecurlyStream(RESTStream):
 
         while True:
             body = _get(params).json()
-            if not isinstance(body, dict) or not isinstance(body.get("data"), list):
-                raise FatalAPIError(f"Unexpected Recurly list response for {path}: no 'data' array")
+            cursor = _next_cursor(body, params.get("cursor"), path)
             yield from body["data"]
-            cursor = _next_cursor(body)
             if cursor is None:
                 return
             params = {**params, "cursor": cursor}
@@ -166,16 +164,21 @@ class RecurlyStream(RESTStream):
         return f"{message} ({error.get('type')}: {error.get('message')})"
 
 
-def _next_cursor(body: dict) -> str | None:
-    """Return the cursor of the next page, or None on the last page.
+def _next_cursor(body: Any, previous_cursor: str | None, path: str) -> str | None:
+    """Validate a list page and return the cursor of the next page, or None on the last page.
 
-    Raises instead of ending early when Recurly says there are more pages but gives no cursor.
+    Raises instead of ending early, or looping, when the page is malformed: no ``data`` array,
+    ``has_more`` without a cursor, or the same cursor that requested this page.
     """
+    if not isinstance(body, dict) or not isinstance(body.get("data"), list):
+        raise FatalAPIError(f"Unexpected Recurly list response for {path}: no 'data' array")
     if not body.get("has_more"):
         return None
     cursor = parse_qs(urlparse(body.get("next") or "").query).get("cursor", [None])[0]
     if not cursor:
         raise FatalAPIError(
-            f"Recurly returned has_more=true without a next cursor: {body.get('next')!r}"
+            f"Recurly returned has_more=true without a next cursor for {path}: {body.get('next')!r}"
         )
+    if cursor == previous_cursor:
+        raise FatalAPIError(f"Recurly returned the same cursor again for {path}: {cursor!r}")
     return cursor

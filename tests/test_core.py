@@ -60,6 +60,9 @@ def test_pagination_follows_recurly_cursor_and_region():
     last = _list_response({"has_more": False, "next": None, "data": []})
     assert stream.get_next_page_token(last, "abc123:1796450507.98") is None
 
+    with pytest.raises(FatalAPIError):  # a 200 without a data array must not end the stream quietly
+        stream.get_next_page_token(_list_response({}), None)
+
 
 class _FakeSession(requests.Session):
     """Serves queued JSON bodies for GET requests and records the query params sent."""
@@ -109,6 +112,11 @@ def test_invoice_backfill_reads_every_line_item_page():
     [
         {"has_more": True, "next": None, "data": [_line(2)]},  # more pages promised, no cursor
         {"has_more": False, "next": None},  # no data array
+        {
+            "has_more": True,
+            "next": "/invoices/inv1/line_items?cursor=c2",
+            "data": [_line(2)],
+        },  # cursor repeats
     ],
 )
 def test_invoice_backfill_fails_instead_of_truncating(bad_page):

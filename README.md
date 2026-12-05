@@ -59,7 +59,7 @@ jq '.streams |= map(.metadata |= map(if .breadcrumb == [] then .metadata.selecte
 
 # Later runs: save the last STATE message and pass it back to sync only changes.
 jq -c 'select(.type == "STATE") | .value' data.singer | tail -1 > state.json
-../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json --state state.json > data.singer
+../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json --state state.json > data-incremental.singer
 ```
 
 ## Development
