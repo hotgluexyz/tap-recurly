@@ -55,11 +55,12 @@ jq '.streams |= map(.metadata |= map(if .breadcrumb == [] then .metadata.selecte
   catalog.json > catalog-selected.json
 
 # First run: no state, syncs everything updated since start_date.
-../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json > data.singer
+../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json > data-1.singer
+jq -c 'select(.type == "STATE") | .value' data-1.singer | tail -1 > state.json
 
-# Later runs: save the last STATE message and pass it back to sync only changes.
-jq -c 'select(.type == "STATE") | .value' data.singer | tail -1 > state.json
-../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json --state state.json > data-incremental.singer
+# Each later run: pass the latest state, write a new output file, then save its state.
+../.venv/bin/tap-recurly --config config.json --catalog catalog-selected.json --state state.json > data-2.singer
+jq -c 'select(.type == "STATE") | .value' data-2.singer | tail -1 > state.json
 ```
 
 ## Development
