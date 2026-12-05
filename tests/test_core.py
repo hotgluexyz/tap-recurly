@@ -179,7 +179,21 @@ def test_rate_limit_wait(headers, low, high):
     assert low <= RecurlyStream._rate_limit_wait(resolved) <= high
 
 
-def test_accounts_never_emit_hosted_login_token():
+def test_accounts_never_emit_hosted_login_token(capsys):
     stream = TapRecurly(config=SAMPLE_CONFIG).streams["accounts"]
-    assert "hosted_login_token" not in stream.schema["properties"]
-    assert "id" in stream.schema["properties"]
+    account = {
+        "id": "acct1",
+        "code": "harborview-dental",
+        "updated_at": "2026-12-05T06:01:45Z",
+        "hosted_login_token": "secret-token",
+    }
+    stream._requests_session = _FakeSession([{"has_more": False, "next": None, "data": [account]}])
+
+    stream.sync()
+
+    messages = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    records = [m["record"] for m in messages if m["type"] == "RECORD"]
+    assert len(records) == 1
+    assert records[0]["id"] == "acct1"
+    assert "hosted_login_token" not in records[0]
+    assert "secret-token" not in json.dumps(messages)
